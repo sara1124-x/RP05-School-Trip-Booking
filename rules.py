@@ -35,7 +35,7 @@ def booking_status(has_consent, hours_since_booking):
 
     # INTENTIONAL STARTER BUG:
     # At exactly 48 hours this returns 'held', but it should be 'cancelled'.
-    if hours_since_booking <= CONSENT_HOLD_HOURS:
+    if hours_since_booking < CONSENT_HOLD_HOURS:
         return "held"
 
     return "cancelled"
